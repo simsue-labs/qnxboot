@@ -7,6 +7,8 @@ pass/fail report instead of a black console. When the boot fails, `qnxboot`
 tells you *why* — every diagnostic rule in this repository is a failure
 signature measured on a real QNX 8.0 image, with the fix that made it boot.
 
+![qnxboot test output](docs/images/report.png)
+
 ```console
 $ qnxboot test
 # qnxboot report - selfcheck
