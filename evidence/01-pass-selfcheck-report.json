@@ -1,0 +1,252 @@
+{
+  "schema": "qnxboot/report/1",
+  "tool": {
+    "name": "qnxboot",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-09T22:04:53+0900",
+  "project": "selfcheck",
+  "result": "PASS",
+  "build": {
+    "schema": "qnxboot/manifest/1",
+    "project": "selfcheck",
+    "app": "qnxkit_agent",
+    "ifs": "build/qnxkit_agent.ifs",
+    "ifs_size": 2424900,
+    "sha256": "be79b1c8a5472f4f1700e1303cf84b0e9797cbf57f9fa0aee5f56a22d33cb524",
+    "compile_ms": 29297.0,
+    "mkifs_ms": 3067.8,
+    "compile_cmd": "qcc -static -O2 -Wall -o $PROJECT/examples/selfcheck/build/usr/bin/qnxkit_agent \"$PROJECT/examples/selfcheck/src/qnxkit_agent.c\"",
+    "mkifs_cmd": "mkifs -v buildfile $PROJECT/examples/selfcheck/build/qnxkit_agent.ifs",
+    "buildfile": "build/buildfile",
+    "ok": true,
+    "stage": "ok"
+  },
+  "boot": {
+    "status": "OK",
+    "elapsed_s": 1.71,
+    "to_summary_ms": 1340.5,
+    "timed_out": false,
+    "qemu": {
+      "argv": [
+        "/usr/bin/qemu-system-x86_64",
+        "-L",
+        "/usr/share/qemu",
+        "-cpu",
+        "max",
+        "-m",
+        "1024",
+        "-smp",
+        "2",
+        "-nographic",
+        "-no-reboot",
+        "-kernel",
+        "$PROJECT/examples/selfcheck/build/qnxkit_agent.ifs"
+      ],
+      "cpu": "max",
+      "smp": 2
+    }
+  },
+  "probes": [
+    {
+      "name": "boot",
+      "status": "ok",
+      "metrics": {
+        "agent": "qnxkit_agent",
+        "version": "1.1.0",
+        "image": "qnxkit_agent"
+      },
+      "line": "QNXKIT 1 probe=boot status=ok agent=qnxkit_agent version=1.1.0 image=qnxkit_agent"
+    },
+    {
+      "name": "uname",
+      "status": "ok",
+      "metrics": {
+        "sysname": "QNX",
+        "release": "8.0.0",
+        "version": "2026/10/30-09:10:05EDT",
+        "machine": "x86pc"
+      },
+      "line": "QNXKIT 1 probe=uname status=ok sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc"
+    },
+    {
+      "name": "smp",
+      "status": "ok",
+      "metrics": {
+        "online": "2",
+        "configured": "2"
+      },
+      "line": "QNXKIT 1 probe=smp status=ok online=2 configured=2"
+    },
+    {
+      "name": "clock",
+      "status": "ok",
+      "metrics": {
+        "req_ms": "20.0",
+        "actual_ms": "21.8",
+        "clock": "CLOCK_MONOTONIC"
+      },
+      "line": "QNXKIT 1 probe=clock status=ok req_ms=20.0 actual_ms=21.8 clock=CLOCK_MONOTONIC"
+    },
+    {
+      "name": "ipc",
+      "status": "ok",
+      "metrics": {
+        "msgs": "2000",
+        "rtt_us_avg": "12.12",
+        "rtt_us_max": "465.74",
+        "total_ms": "24.23",
+        "sync": "MsgSend"
+      },
+      "line": "QNXKIT 1 probe=ipc status=ok msgs=2000 rtt_us_avg=12.12 rtt_us_max=465.74 total_ms=24.23 sync=MsgSend"
+    },
+    {
+      "name": "pthread",
+      "status": "ok",
+      "metrics": {
+        "threads": "2",
+        "iterations": "50000",
+        "count": "100000",
+        "ms": "710.5",
+        "mutex": "1"
+      },
+      "line": "QNXKIT 1 probe=pthread status=ok threads=2 iterations=50000 count=100000 ms=710.5 mutex=1"
+    },
+    {
+      "name": "mem",
+      "status": "ok",
+      "metrics": {
+        "bytes": "8388608",
+        "mbps": "3553",
+        "checksum_ok": "1"
+      },
+      "line": "QNXKIT 1 probe=mem status=ok bytes=8388608 mbps=3553 checksum_ok=1"
+    },
+    {
+      "name": "ifs",
+      "status": "ok",
+      "metrics": {
+        "mount": "/proc/boot",
+        "artifact": "qnxkit_agent",
+        "size": "290816"
+      },
+      "line": "QNXKIT 1 probe=ifs status=ok mount=/proc/boot artifact=qnxkit_agent size=290816"
+    },
+    {
+      "name": "resmgr",
+      "status": "ok",
+      "metrics": {
+        "path": "/dev/qnxkit",
+        "read_bytes": "62",
+        "dispatch": "1",
+        "self_open": "1"
+      },
+      "line": "QNXKIT 1 probe=resmgr status=ok path=/dev/qnxkit read_bytes=62 dispatch=1 self_open=1"
+    },
+    {
+      "name": "sched",
+      "status": "ok",
+      "metrics": {
+        "policy": "2",
+        "priority": "10"
+      },
+      "line": "QNXKIT 1 probe=sched status=ok policy=2 priority=10"
+    }
+  ],
+  "checks": [
+    {
+      "name": "probe:boot",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:uname",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:smp",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:clock",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:ipc",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:pthread",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:mem",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:ifs",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:resmgr",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "probe:sched",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "max:ipc.rtt_us_avg",
+      "ok": true,
+      "detail": "12.12 <= 2000.0"
+    },
+    {
+      "name": "min:smp.online",
+      "ok": true,
+      "detail": "2.0 >= 1.0"
+    },
+    {
+      "name": "summary",
+      "ok": true,
+      "detail": "OK"
+    }
+  ],
+  "findings": [
+    {
+      "id": "qnxboot.pcid-warning",
+      "severity": "info",
+      "title": "PCID is not emulated: expected warning under QEMU TCG",
+      "cause": "TCG does not implement PCID, so startup-x86 warns once. Measured on QEMU 10.0.13: the same warning appears on every successful -cpu max boot, so it is not the failure.",
+      "fix": "Nothing to do. Use KVM with -cpu host if the warning matters for a performance run.",
+      "docs": "docs/DIAGNOSTICS.md#pcid",
+      "evidence": [
+        "System behaves poorly without PCID support."
+      ]
+    },
+    {
+      "id": "qnxboot.acpi",
+      "severity": "info",
+      "title": "ACPI table not found (expected under QEMU multiboot)",
+      "cause": "The multiboot startup does not receive an ACPI table from this firmware path.",
+      "fix": "Nothing to do; the kernel falls back to legacy enumeration. Recorded for completeness.",
+      "docs": "docs/DIAGNOSTICS.md#acpi",
+      "evidence": [
+        "ACPI table not found (0x4746434d)"
+      ]
+    }
+  ],
+  "artifacts": {
+    "serial_log": "build/serial.log",
+    "buildfile": "build/buildfile",
+    "ifs": "build/qnxkit_agent.ifs"
+  }
+}

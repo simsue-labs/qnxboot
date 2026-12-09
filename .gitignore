@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+*.ifs
+.venv/
+dist/
+*.egg-info/
+.qnxboot-local.json

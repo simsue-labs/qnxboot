@@ -1,0 +1,40 @@
+# Example: run the boot smoke test on a self-hosted runner that has QNX SDP 8.0.
+# Copy to .github/workflows/qnxboot.yml and adjust the paths.
+name: qnx-boot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  boot-smoke:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check QNX environment
+        env:
+          QNXBOOT_SDP_ENV: /opt/qnx800/qnxsdp-env.sh
+        run: ./bin/qnxboot env
+
+      - name: Build, boot and assert
+        env:
+          QNXBOOT_SDP_ENV: /opt/qnx800/qnxsdp-env.sh
+        run: |
+          ./bin/qnxboot -p examples/selfcheck test \
+            --junit build/junit.xml \
+            --json-out build/report.json \
+            --log build/serial.log
+
+      - name: Upload the boot report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qnxboot-report
+          path: |
+            build/report.json
+            build/report.md
+            build/serial.log
+            build/junit.xml

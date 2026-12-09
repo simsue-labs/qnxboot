@@ -1,0 +1,25 @@
+{
+  "name": "selfcheck",
+  "app": "qnxkit_agent",
+  "sources": ["src/qnxkit_agent.c"],
+  "cc_flags": ["-static", "-O2", "-Wall"],
+  "buildfile": "buildfile.in",
+  "ifs": "build/qnxkit_agent.ifs",
+  "image_size": "64m",
+  "qemu": {
+    "cpu": "max",
+    "memory_mb": 1024,
+    "smp": 2
+  },
+  "run": {
+    "timeout_s": 60,
+    "expect": ["boot", "uname", "smp", "clock", "ipc", "pthread", "mem", "ifs", "resmgr", "sched"],
+    "allow_skip": ["resmgr"],
+    "metrics_max": {
+      "ipc.rtt_us_avg": 2000
+    },
+    "metrics_min": {
+      "smp.online": 1
+    }
+  }
+}

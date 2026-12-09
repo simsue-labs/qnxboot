@@ -1,0 +1,27 @@
+# mkifs buildfile for qnxboot projects.
+# qnxboot replaces @SEARCH@, @APP@, @IMAGE_SIZE@, @TARGET@ and @EXTRA_FILES@
+# with values from qnxboot.json, then saves the rendered file as build/buildfile.
+[search=@SEARCH@]
+[+dupignore]
+[+optional]
+[uid=0 gid=0 dperms=0555 perms=0555]
+[image=@IMAGE_SIZE@]
+
+# The multiboot header is what lets QEMU boot this IFS directly with -kernel.
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D8250..115200 -zz
+    PATH=/proc/boot
+    LD_LIBRARY_PATH=/proc/boot
+    [+keeplinked uid=0 gid=0 perms=0700] LDQNX=/proc/boot/ldqnx-64.so.2 CONFIG_PATH=/proc/boot procnto-smp-instr -mr -d 0777 -u 0777
+}
+
+[+script] startup-script = {
+    /proc/boot/@APP@
+}
+
+# Runtime pieces. ldqnx/libc matter for dynamic builds; ignore them for -static.
+usr/lib/ldqnx-64.so.2
+lib/libc.so
+dev/.keep
+usr/bin/@APP@
+@EXTRA_FILES@

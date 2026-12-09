@@ -1,0 +1,5 @@
+bad.c: In function 'main':
+bad.c:2:32: error: expected ';' before 'return'
+    2 | int main(void) { printf("hi\n") return 0; }
+      |                                ^~~~~~~
+      |                                ;

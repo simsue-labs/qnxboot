@@ -1,0 +1,21 @@
+{
+  "name": "hello",
+  "app": "hello",
+  "sources": ["src/hello.c"],
+  "cc_flags": ["-static", "-O2", "-Wall"],
+  "buildfile": "buildfile.in",
+  "ifs": "build/hello.ifs",
+  "image_size": "32m",
+  "qemu": {
+    "cpu": "max",
+    "memory_mb": 512,
+    "smp": 2
+  },
+  "run": {
+    "timeout_s": 45,
+    "expect": ["hello"],
+    "metrics_min": {
+      "smp.online": 1
+    }
+  }
+}

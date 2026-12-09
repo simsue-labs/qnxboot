@@ -1,0 +1,23 @@
+SeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+3EFC6E00+3EF06E00 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+QNXKIT 1 probe=boot status=ok agent=qnxkit_agent version=1.1.0 image=qnxkit_agent
+QNXKIT 1 probe=uname status=ok sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc
+QNXKIT 1 probe=smp status=ok online=2 configured=2
+QNXKIT 1 probe=clock status=ok req_ms=20.0 actual_ms=22.4 clock=CLOCK_MONOTONIC
+QNXKIT 1 probe=ipc status=ok msgs=2000 rtt_us_avg=14.39 rtt_us_max=396.06 total_ms=28.79 sync=MsgSend
+QNXKIT 1 probe=pthread status=ok threads=2 iterations=50000 count=100000 ms=583.3 mutex=1
+QNXKIT 1 probe=mem status=ok bytes=8388608 mbps=3790 checksum_ok=1
+QNXKIT 1 probe=ifs status=ok mount=/proc/boot artifact=qnxkit_agent size=290816
+QNXKIT 1 probe=resmgr status=ok path=/dev/qnxkit read_bytes=62 dispatch=1 self_open=1
+QNXKIT 1 probe=sched status=ok policy=2 priority=10
+QNXKIT 1 summary status=OK total=10 passed=10 failed=0 skipped=0 elapsed_ms=664.3
